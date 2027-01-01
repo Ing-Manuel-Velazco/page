@@ -10,7 +10,7 @@
 ============================================================ */
 // Debe compartir la misma instancia de core que main.js: ahí se inicializa el modal.
 import { $, norm, esc, openModal } from "./core.js?v=asset-obscure-20260924a";
-import { t } from "./i18n.js?v=linkedin-20261231b";
+import { t } from "./i18n.js?v=linkedin-20261231c";
 import { cargarMedia, liberarMedia } from "./media.js?v=asset-obscure-20260924a";
 
 const CARPETA = "certificados";

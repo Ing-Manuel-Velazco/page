@@ -3,10 +3,10 @@
    Búsqueda + crumbs + stats + timeline sincronizada con el mapa
 ============================================================ */
 import { $, norm, esc, accordion } from "./core.js";
-import { t, loc, allv, fmtYM, fmtCoords, getLang } from "./i18n.js?v=linkedin-20261231b";
-import { EXPERIENCIAS } from "./data.js?v=linkedin-20261231b";
-import { state, setFiltro, onFiltro } from "./state.js?v=geo-20260921g";
-import { volarAMunicipio, resaltarEstado } from "./mapa.js?v=linkedin-20261231b";
+import { t, loc, allv, fmtYM, fmtCoords, getLang } from "./i18n.js?v=linkedin-20261231c";
+import { EXPERIENCIAS } from "./data.js?v=linkedin-20261231c";
+import { state, setFiltro, onFiltro, claveEstado } from "./state.js?v=linkedin-20261231c";
+import { volarAMunicipio, resaltarEstado } from "./mapa.js?v=linkedin-20261231c";
 
 const fmtMeses = m => {
   const y = Math.floor(m / 12), r = m % 12;
@@ -28,7 +28,7 @@ const meses = (a, b) => {
 
 function getFilteredX(){
   let list = [...EXPERIENCIAS].sort((a, b) => b.fin.localeCompare(a.fin));
-  if (state.selEstado) list = list.filter(e => norm(e.estado) === state.key);
+  if (state.selEstado) list = list.filter(e => claveEstado(e.estado) === state.key);
   else if (state.selPais) list = list.filter(e => norm(e.pais) === norm(state.selPais));
   const q = norm($("#xsearch").value.trim());
   if (q) list = list.filter(e => {
@@ -82,7 +82,7 @@ function renderXList(){
     card.addEventListener("mouseleave", () => resaltarEstado(null));
     item.querySelector(".locbtn").addEventListener("click", ev => {
       ev.stopPropagation();
-      volarAMunicipio(e.estado, e.ciudad);
+      volarAMunicipio(e.estado, e.municipio || e.ciudad);
       resaltarEstado(e.estado);
       setTimeout(() => resaltarEstado(null), 1600);
     });

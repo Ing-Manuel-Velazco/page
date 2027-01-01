@@ -2,7 +2,7 @@
    js/verificacion.js — Modal de verificación de titulación
 ============================================================ */
 import { $ } from "./core.js";
-import { t } from "./i18n.js?v=linkedin-20261231b";
+import { t } from "./i18n.js?v=linkedin-20261231c";
 import { cargarMedia, liberarMedia } from "./media.js?v=asset-obscure-20260924a";
 
 const URL_TITULACION = "https://titulacion.ucol.mx/validar/186120e6-cf70-41bb-bc05-53019a2a3632";

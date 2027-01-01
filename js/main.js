@@ -3,10 +3,10 @@
 ============================================================ */
 import { $, RM, initTheme, initBoot, initReveals, initScrollProgress, initNav,
          initModal, initAccordionResize, initProteccion } from "./core.js?v=asset-obscure-20260924a";
-import { initI18n, t } from "./i18n.js?v=linkedin-20261231b";
-import { initMapa } from "./mapa.js?v=linkedin-20261231b";
-import { initTrayectoria } from "./trayectoria.js?v=linkedin-20261231";
-import { initCerts } from "./certificados.js?v=asset-obscure-20260924d";
+import { initI18n, t } from "./i18n.js?v=linkedin-20261231c";
+import { initMapa } from "./mapa.js?v=linkedin-20261231c";
+import { initTrayectoria } from "./trayectoria.js?v=linkedin-20261231c";
+import { initCerts } from "./certificados.js?v=linkedin-20261231c";
 import { initVerificacion } from "./verificacion.js?v=asset-obscure-20260924a";
 import { initVisitas } from "./visitas.js?v=asset-obscure-20260924a";
 import { cargarMedia } from "./media.js?v=asset-obscure-20260924a";

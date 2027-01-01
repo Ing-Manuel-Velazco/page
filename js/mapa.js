@@ -5,9 +5,9 @@
 ============================================================ */
 import * as THREE from "three";
 import { $, norm, esc, accordion, RM } from "./core.js";
-import { t, loc, fmtYM, getLang } from "./i18n.js?v=linkedin-20261231b";
-import { EXPERIENCIAS } from "./data.js?v=linkedin-20261231b";
-import { state, setFiltro, onFiltro } from "./state.js?v=geo-20260921g";
+import { t, loc, fmtYM, getLang } from "./i18n.js?v=linkedin-20261231c";
+import { EXPERIENCIAS } from "./data.js?v=linkedin-20261231c";
+import { state, setFiltro, onFiltro, claveEstado } from "./state.js?v=linkedin-20261231c";
 import { cargarEstados, construir, desdeGeoJSON, layout } from "./geo3d.js?v=geo-20260921h";
 
 const DEF = { theta: .65, phi: .75, radius: 95 };
@@ -32,7 +32,7 @@ const cols = () => {
     munHighlight: g("--map-mun-highlight"), munHighlightEdge: g("--map-mun-highlight-edge")
   };
 };
-const byName = n => meshes.find(m => norm(m.userData.name) === norm(n));
+const byName = n => meshes.find(m => claveEstado(m.userData.name) === claveEstado(n));
 const mesesDeExperiencia = ({ inicio, fin }) => {
   const [ai, mi] = inicio.split("-").map(Number);
   const hoy = new Date();
@@ -75,7 +75,7 @@ function enfocarDetalleExperiencia(estado, municipio = ""){
 }
 
 function statusListo(){
-  const estados = new Set(EXPERIENCIAS.map(e => norm(e.estado))).size;
+  const estados = new Set(EXPERIENCIAS.map(e => claveEstado(e.estado))).size;
   const stateCount = $("#mapstates"), recordCount = $("#maprecords"), yearCount = $("#mapyears");
   if (stateCount) stateCount.textContent = estados;
   if (recordCount) recordCount.textContent = EXPERIENCIAS.length;
@@ -88,7 +88,7 @@ function statusListo(){
 }
 
 function build(){
-  const jobs = new Set(EXPERIENCIAS.map(e => norm(e.estado)));
+  const jobs = new Set(EXPERIENCIAS.map(e => claveEstado(e.estado)));
   const C = cols();
   const b = construir(THREE, {
     jobs,
@@ -169,7 +169,7 @@ function resaltarMunicipio(m){
 function actualizarBotonTrabajos(estado = null){
   const boton = $("#mapworkbtn");
   if (!boton) return;
-  const jobs = estado ? EXPERIENCIAS.filter(e => norm(e.estado) === norm(estado.userData.name)) : [];
+  const jobs = estado ? EXPERIENCIAS.filter(e => claveEstado(e.estado) === claveEstado(estado.userData.name)) : [];
   boton.hidden = !jobs.length;
   if (!jobs.length) cerrarTrabajosLateral();
   boton.textContent = trabajosLateralesAbiertos() ? t("exp.hideWork") : t("exp.viewWork");
@@ -274,9 +274,9 @@ function cargarResenaMunicipio({ nombre, estado, token }){
   });
 }
 
-const trabajosDeEstado = nombre => EXPERIENCIAS.filter(e => norm(e.estado) === norm(nombre));
+const trabajosDeEstado = nombre => EXPERIENCIAS.filter(e => claveEstado(e.estado) === claveEstado(nombre));
 const trabajosDeMunicipio = (estado, municipio) => EXPERIENCIAS.filter(e =>
-  norm(e.estado) === norm(estado) && norm(e.ciudad) === norm(municipio));
+  claveEstado(e.estado) === claveEstado(estado) && norm(e.municipio || e.ciudad) === norm(municipio));
 
 function etiquetaExperiencias(total){
   return `${t("exp.viewExperience")} ${total} ${total === 1 ? t("exp.experience") : t("exp.experiences")} →`;
@@ -366,7 +366,7 @@ function applyFilter(){
   if (!built) return;
   const C = cols();
   meshes.forEach(m => {
-    const sel = state.key && norm(m.userData.name) === state.key;
+    const sel = state.key && claveEstado(m.userData.name) === state.key;
     m.material.color.set(m.userData.jobs ? C.acc : C.base);
     m.material.emissive.set(sel ? C.acc2 : 0x000000);
     m.material.emissiveIntensity = sel ? .5 : 0;
@@ -377,11 +377,11 @@ export function resaltarEstado(nombre){
   if (!built) return;
   const C = cols();
   hl.forEach(m => {
-    const sel = state.key && norm(m.userData.name) === state.key;
+    const sel = state.key && claveEstado(m.userData.name) === state.key;
     m.material.emissive.set(sel ? C.acc2 : 0x000000);
     m.material.emissiveIntensity = sel ? .5 : 0;
   });
-  hl = nombre ? meshes.filter(m => norm(m.userData.name) === norm(nombre)) : [];
+  hl = nombre ? meshes.filter(m => claveEstado(m.userData.name) === claveEstado(nombre)) : [];
   hl.forEach(m => { m.material.emissive.set(C.acc2); m.material.emissiveIntensity = .35; });
 }
 

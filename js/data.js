@@ -10,7 +10,7 @@
 export const EXPERIENCIAS = [
   { inicio: "2026-10", fin: "actualidad",
     dur: { es: "actualidad", en: "present", pt: "atual" },
-    pais: "México", estado: "Estado de México", ciudad: "Santa Lucía", coords: [19.75, -99.03],
+    pais: "México", estado: "Estado de México", ciudad: "Santa Lucía", municipio: "Zumpango", coords: [19.748463, -98.981011],
     puesto: { es: "Auxiliar Técnico de Topografía", en: "Surveying Technical Assistant", pt: "Auxiliar Técnico de Topografia" },
     empresa: { es: "Secretaría de la Defensa Nacional · Proyecto Tren México-Querétaro", en: "National Defense Secretariat · Mexico-Querétaro Train Project", pt: "Secretaria de Defesa Nacional · Projeto Trem México-Querétaro" },
     sigla: "SEDENA",
