@@ -2,14 +2,14 @@
    js/main.js — Punto de entrada (módulo ES)
 ============================================================ */
 import { $, RM, initTheme, initBoot, initReveals, initScrollProgress, initNav,
-         initModal, initAccordionResize, initProteccion } from "./core.js?v=asset-obscure-20260924a";
-import { initI18n, t } from "./i18n.js?v=linkedin-20261231c";
-import { initMapa } from "./mapa.js?v=linkedin-20261231c";
-import { initTrayectoria } from "./trayectoria.js?v=linkedin-20261231c";
-import { initCerts } from "./certificados.js?v=linkedin-20261231c";
-import { initVerificacion } from "./verificacion.js?v=asset-obscure-20260924a";
-import { initVisitas } from "./visitas.js?v=asset-obscure-20260924a";
-import { cargarMedia } from "./media.js?v=asset-obscure-20260924a";
+         initModal, initAccordionResize, initProteccion } from "./core.js?v=mapa-20261231d";
+import { initI18n, t } from "./i18n.js?v=mapa-20261231d";
+import { initMapa } from "./mapa.js?v=mapa-20261231d";
+import { initTrayectoria } from "./trayectoria.js?v=mapa-20261231d";
+import { initCerts } from "./certificados.js?v=mapa-20261231d";
+import { initVerificacion } from "./verificacion.js?v=mapa-20261231d";
+import { initVisitas } from "./visitas.js?v=mapa-20261231d";
+import { cargarMedia } from "./media.js?v=mapa-20261231d";
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);

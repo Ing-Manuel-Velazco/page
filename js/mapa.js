@@ -5,10 +5,10 @@
 ============================================================ */
 import * as THREE from "three";
 import { $, norm, esc, accordion, RM } from "./core.js";
-import { t, loc, fmtYM, getLang } from "./i18n.js?v=linkedin-20261231c";
-import { EXPERIENCIAS } from "./data.js?v=linkedin-20261231c";
-import { state, setFiltro, onFiltro, claveEstado } from "./state.js?v=linkedin-20261231c";
-import { cargarEstados, construir, desdeGeoJSON, layout } from "./geo3d.js?v=geo-20260921h";
+import { t, loc, fmtYM, getLang } from "./i18n.js?v=mapa-20261231d";
+import { EXPERIENCIAS } from "./data.js?v=mapa-20261231d";
+import { state, setFiltro, onFiltro, claveEstado, claveMunicipio } from "./state.js?v=mapa-20261231d";
+import { cargarEstados, construir, desdeGeoJSON, layout } from "./geo3d.js?v=mapa-20261231d";
 
 const DEF = { theta: .65, phi: .75, radius: 95 };
 const MIN_RADIUS = 10;
@@ -27,12 +27,22 @@ const territorialSummaryCache = new Map();
 const cols = () => {
   const g = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
   return {
-    base: g("--bg2"), acc: g("--acc"), acc2: g("--acc2"),
+    base: g("--map-state-base"), acc: g("--map-state-work"), acc2: g("--acc2"),
+    stateCurrent: g("--map-state-current"), stateEdge: g("--map-state-edge"),
     munFill: g("--map-mun-fill"), munEdge: g("--map-mun-edge"),
+    munWork: g("--map-mun-work"), munWorkEdge: g("--map-mun-work-edge"),
+    munCurrent: g("--map-mun-current"), munCurrentEdge: g("--map-mun-current-edge"),
     munHighlight: g("--map-mun-highlight"), munHighlightEdge: g("--map-mun-highlight-edge")
   };
 };
 const byName = n => meshes.find(m => claveEstado(m.userData.name) === claveEstado(n));
+const esActual = e => e.fin === "actualidad";
+const estadosConTrabajo = () => new Set(EXPERIENCIAS.map(e => claveEstado(e.estado)));
+const estadosActuales = () => new Set(EXPERIENCIAS.filter(esActual).map(e => claveEstado(e.estado)));
+const municipiosConTrabajo = () => new Set(EXPERIENCIAS.map(claveMunicipio));
+const municipiosActuales = () => new Set(EXPERIENCIAS.filter(esActual).map(claveMunicipio));
+const buscarMunicipioMesh = ref => muniMeshes.find(m =>
+  m.userData.cveGeo === String(ref) || norm(m.userData.name) === norm(ref));
 const mesesDeExperiencia = ({ inicio, fin }) => {
   const [ai, mi] = inicio.split("-").map(Number);
   const hoy = new Date();
@@ -55,9 +65,7 @@ function enfocarDetalleExperiencia(estado, municipio = ""){
   setFiltro("México", estadoMesh.userData.name);
   actualizarBotonTrabajos(estadoMesh);
 
-  const municipioMesh = municipio
-    ? muniMeshes.find(m => norm(m.userData.name) === norm(municipio))
-    : null;
+  const municipioMesh = municipio ? buscarMunicipioMesh(municipio) : null;
   if (municipioMesh) {
     resaltarMunicipio(municipioMesh);
     flyTo(municipioMesh.userData.center.clone(), 12, 760);
@@ -88,15 +96,20 @@ function statusListo(){
 }
 
 function build(){
-  const jobs = new Set(EXPERIENCIAS.map(e => claveEstado(e.estado)));
+  const jobs = estadosConTrabajo(), actuales = estadosActuales();
   const C = cols();
   const b = construir(THREE, {
     jobs,
-    depth: () => .9,
-    mat: isJ => new THREE.MeshStandardMaterial({
-      color: isJ ? C.acc : C.base, roughness: .55, metalness: .18,
-      transparent: true, opacity: isJ ? .97 : .88
-    })
+    clasificar: s => ({ actual: actuales.has(claveEstado(s.n)) }),
+    depth: (isJ, s) => actuales.has(claveEstado(s.n)) ? 1.35 : isJ ? 1.05 : .72,
+    mat: (isJ, s) => new THREE.MeshStandardMaterial({
+      color: actuales.has(claveEstado(s.n)) ? C.stateCurrent : isJ ? C.acc : C.base,
+      roughness: .5, metalness: .15,
+      transparent: true, opacity: isJ ? .98 : .82
+    }),
+    edges: true,
+    edgeColor: (isJ, s) => actuales.has(claveEstado(s.n)) ? C.munCurrentEdge : isJ ? C.stateEdge : C.munEdge,
+    edgeOpacity: isJ => isJ ? .95 : .28
   });
   group = b.group; meshes = b.meshes; GBcount = b.meshes.length;
   scene.add(group);
@@ -130,13 +143,20 @@ async function mostrarMunicipios(estado, { mantenerFicha = false } = {}){
     if (!res.ok) throw new Error(`municipios ${clave}`);
     const datos = desdeGeoJSON(await res.json());
     const C = cols();
+    const jobs = municipiosConTrabajo(), actuales = municipiosActuales();
     const b = construir(THREE, {
-      datos, layout: layout(), depth: () => .46, yOffset: .98,
-      mat: () => new THREE.MeshStandardMaterial({
-        color: C.munFill, emissive: C.munEdge, emissiveIntensity: .16,
-        transparent: true, opacity: .68, roughness: .62
+      datos, layout: layout(), jobs,
+      clasificar: s => ({ actual: actuales.has(String(s.cveGeo)) }),
+      depth: (isJ, s) => actuales.has(String(s.cveGeo)) ? .78 : isJ ? .62 : .4, yOffset: .98,
+      mat: (isJ, s) => new THREE.MeshStandardMaterial({
+        color: actuales.has(String(s.cveGeo)) ? C.munCurrent : isJ ? C.munWork : C.munFill,
+        emissive: actuales.has(String(s.cveGeo)) ? C.munCurrent : isJ ? C.munWork : C.munEdge,
+        emissiveIntensity: actuales.has(String(s.cveGeo)) ? .38 : isJ ? .3 : .05,
+        transparent: true, opacity: isJ ? .96 : .42, roughness: .58
       }),
-      edges: true, edgeColor: C.munEdge, edgeOpacity: .98
+      edges: true,
+      edgeColor: (isJ, s) => actuales.has(String(s.cveGeo)) ? C.munCurrentEdge : isJ ? C.munWorkEdge : C.munEdge,
+      edgeOpacity: isJ => isJ ? 1 : .45
     });
     muniGroup = b.group; muniMeshes = b.meshes; muniState = estado;
     muniMeshes.forEach(m => { m.userData.municipio = true; });
@@ -149,15 +169,28 @@ async function mostrarMunicipios(estado, { mantenerFicha = false } = {}){
 
 function pintarMunicipio(m){
   const C = cols(), destacado = m === muniHighlight;
-  const fill = destacado ? C.munHighlight : C.munFill;
-  const edge = destacado ? C.munHighlightEdge : C.munEdge;
+  const fill = destacado ? C.munHighlight : m.userData.actual ? C.munCurrent : m.userData.jobs ? C.munWork : C.munFill;
+  const edge = destacado ? C.munHighlightEdge : m.userData.actual ? C.munCurrentEdge : m.userData.jobs ? C.munWorkEdge : C.munEdge;
   m.material.color.set(fill);
-  m.material.emissive?.set(edge);
-  m.material.emissiveIntensity = destacado ? .42 : .16;
-  m.material.opacity = destacado ? .86 : .68;
+  m.material.emissive?.set(destacado ? C.munHighlight : fill);
+  m.material.emissiveIntensity = destacado ? .5 : m.userData.actual ? .38 : m.userData.jobs ? .3 : .05;
+  m.material.opacity = destacado ? .97 : m.userData.jobs ? .96 : .42;
   m.children.forEach(hijo => {
     if (hijo.material?.color) hijo.material.color.set(edge);
-    if (hijo.material && "opacity" in hijo.material) hijo.material.opacity = destacado ? 1 : .98;
+    if (hijo.material && "opacity" in hijo.material) hijo.material.opacity = destacado || m.userData.jobs ? 1 : .45;
+  });
+}
+function pintarEstado(m){
+  const C = cols();
+  const sel = state.key && claveEstado(m.userData.name) === state.key;
+  m.material.color.set(m.userData.actual ? C.stateCurrent : m.userData.jobs ? C.acc : C.base);
+  m.material.emissive.set(sel ? C.acc2 : m.userData.actual ? C.stateCurrent : 0x000000);
+  m.material.emissiveIntensity = sel ? .55 : m.userData.actual ? .28 : 0;
+  m.material.opacity = m.userData.jobs ? .98 : .82;
+  m.children.forEach(hijo => {
+    if (hijo.material?.color) hijo.material.color.set(
+      m.userData.actual ? C.munCurrentEdge : m.userData.jobs ? C.stateEdge : C.munEdge);
+    if (hijo.material && "opacity" in hijo.material) hijo.material.opacity = m.userData.jobs ? .95 : .28;
   });
 }
 function actualizarEstiloMunicipios(){ muniMeshes.forEach(pintarMunicipio); }
@@ -276,7 +309,8 @@ function cargarResenaMunicipio({ nombre, estado, token }){
 
 const trabajosDeEstado = nombre => EXPERIENCIAS.filter(e => claveEstado(e.estado) === claveEstado(nombre));
 const trabajosDeMunicipio = (estado, municipio) => EXPERIENCIAS.filter(e =>
-  claveEstado(e.estado) === claveEstado(estado) && norm(e.municipio || e.ciudad) === norm(municipio));
+  claveEstado(e.estado) === claveEstado(estado) &&
+  (claveMunicipio(e) === String(municipio) || norm(e.municipio || e.ciudad) === norm(municipio)));
 
 function etiquetaExperiencias(total){
   return `${t("exp.viewExperience")} ${total} ${total === 1 ? t("exp.experience") : t("exp.experiences")} →`;
@@ -364,23 +398,13 @@ function abrirPanelTrabajos({ kicker, title, sub = "", body, foot = "" }){
 
 function applyFilter(){
   if (!built) return;
-  const C = cols();
-  meshes.forEach(m => {
-    const sel = state.key && claveEstado(m.userData.name) === state.key;
-    m.material.color.set(m.userData.jobs ? C.acc : C.base);
-    m.material.emissive.set(sel ? C.acc2 : 0x000000);
-    m.material.emissiveIntensity = sel ? .5 : 0;
-  });
+  meshes.forEach(pintarEstado);
   hl = [];
 }
 export function resaltarEstado(nombre){
   if (!built) return;
   const C = cols();
-  hl.forEach(m => {
-    const sel = state.key && claveEstado(m.userData.name) === state.key;
-    m.material.emissive.set(sel ? C.acc2 : 0x000000);
-    m.material.emissiveIntensity = sel ? .5 : 0;
-  });
+  hl.forEach(pintarEstado);
   hl = nombre ? meshes.filter(m => claveEstado(m.userData.name) === claveEstado(nombre)) : [];
   hl.forEach(m => { m.material.emissive.set(C.acc2); m.material.emissiveIntensity = .35; });
 }
@@ -444,7 +468,7 @@ export async function volarAMunicipio(estadoNombre, municipioNombre){
   if (!estado) return;
   flyTo(estado.userData.center.clone(), 26, 420);
   await mostrarMunicipios(estado);
-  const municipio = muniMeshes.find(m => norm(m.userData.name) === norm(municipioNombre));
+  const municipio = buscarMunicipioMesh(municipioNombre);
   if (!municipio) return;
   resaltarMunicipio(municipio);
   flyTo(municipio.userData.center.clone(), 12, 820);
@@ -473,16 +497,18 @@ function setHover(m, e){
     if (hovered) {
       const C = cols();
       if (hovered.userData.municipio) pintarMunicipio(hovered);
-      else hovered.material.color.set(hovered.userData.jobs ? C.acc : C.base);
+      else pintarEstado(hovered);
     }
     hovered = m;
     if (m) {
       const C = cols();
-      m.material.color.set(m.userData.municipio ? C.munHighlightEdge : C.acc2);
+      m.material.color.set(C.acc2);
       precargarResenaEstado(m);
     }
   }
-  if (m) showTip(e, m.userData.municipio ? `${m.userData.name} · ${t("exp.municipality")}` : (m.userData.jobs ? `${m.userData.name} · ${t("exp.click")}` : m.userData.name));
+  if (m) showTip(e, m.userData.municipio
+    ? `${m.userData.name} · ${m.userData.actual ? t("exp.legendCurrent") : m.userData.jobs ? t("exp.legendMunicipalityWork") : t("exp.municipality")}`
+    : `${m.userData.name}${m.userData.actual ? ` · ${t("exp.legendCurrent")}` : m.userData.jobs ? ` · ${t("exp.click")}` : ""}`);
   else hideTip();
 }
 function showTip(e, txt){
@@ -495,14 +521,14 @@ const hideTip = () => tip.classList.remove("on");
 
 function abrirTrabajosExperiencia({ nombre, jobs, kicker, sub, foot }){
   const muns = {};
-  jobs.forEach(e => { (muns[e.ciudad] || (muns[e.ciudad] = [])).push(e); });
+  jobs.forEach(e => { const mun = e.municipio || e.ciudad; (muns[mun] || (muns[mun] = [])).push(e); });
   const keys = Object.keys(muns);
 
   const card = e => `
     <div class="job-card">
       <div class="job-h"><div><h4>${esc(loc(e.puesto))}</h4><p>${esc(loc(e.empresa))}${e.sigla ? ` (${esc(e.sigla)})` : ""}</p></div><span class="xchev">▾</span></div>
       <div class="job-b"><div class="job-b-in">
-        <p class="xloc">⌖ ${esc(e.ciudad)}, ${esc(e.estado)} · ${fmtYM(e.inicio)} — ${e.fin === "actualidad" ? esc(loc(e.dur)) : fmtYM(e.fin)} · ${esc(loc(e.dur))}</p>
+        <p class="xloc">⌖ ${esc(e.ciudad)}${e.municipio && e.municipio !== e.ciudad ? `, ${esc(e.municipio)}` : ""}, ${esc(e.estado)} · ${fmtYM(e.inicio)} — ${e.fin === "actualidad" ? esc(loc(e.dur)) : fmtYM(e.fin)} · ${esc(loc(e.dur))}</p>
         <ul>${loc(e.logros).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
         <div class="chips">${loc(e.tools).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
       </div></div>
@@ -528,7 +554,7 @@ function abrirTrabajosExperiencia({ nombre, jobs, kicker, sub, foot }){
 function abrirTrabajosEstado(st){
   const nombre = String(st.n || st.name || "").trim();
   const jobs = trabajosDeEstado(nombre);
-  const municipios = new Set(jobs.map(e => norm(e.ciudad))).size;
+  const municipios = new Set(jobs.map(claveMunicipio)).size;
   abrirTrabajosExperiencia({
     nombre: `${nombre}, ${t("exp.paisname")}`,
     jobs,
@@ -554,7 +580,7 @@ function abrirMunicipio(m){
   const estado = muniState?.userData?.name || "México";
   const sheet = $("#municipalitysheet");
   if (!sheet) return;
-  const jobs = trabajosDeMunicipio(estado, p.name);
+  const jobs = trabajosDeMunicipio(estado, p.cveGeo || p.name);
   cerrarPanelTrabajos();
   activeTerritorialSheet = { tipo: "municipality", mesh: m };
   const token = ++municipalitySheetToken;
@@ -570,7 +596,7 @@ function abrirMunicipio(m){
       </div>
       <div class="municipality-sheet-foot">${esc(t("exp.inegi"))} · ${esc(t("exp.mgEdition"))}</div>`;
     sheet.querySelector(".municipality-sheet-close").addEventListener("click", cerrarFichaMunicipio);
-    sheet.querySelector(".sheet-experience-cta").addEventListener("click", () => enfocarDetalleExperiencia(estado, p.name));
+    sheet.querySelector(".sheet-experience-cta").addEventListener("click", () => enfocarDetalleExperiencia(estado, p.cveGeo || p.name));
     return;
   }
   sheet.innerHTML = `

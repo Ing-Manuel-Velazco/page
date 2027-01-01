@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=asset-obscure-20260924b">
+<link rel="stylesheet" href="css/styles.css?v=mapa-20261231d">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <noscript><style>.hr,.reveal{opacity:1!important;transform:none!important}#boot{display:none!important}</style></noscript>
 </head>
@@ -122,6 +122,12 @@
           <div id="glview"></div>
           <div class="map-tip" id="maptip"></div>
           <p class="map-guide" id="mapguide" data-i18n="exp.mapGuide">EXPLORA EL MAPA · SELECCIONA UN ESTADO DESTACADO PARA VER EXPERIENCIAS</p>
+          <ul class="map-legend" aria-label="Leyenda del mapa">
+            <li><i class="lg-current"></i><span data-i18n="exp.legendCurrent">TRABAJO ACTUAL</span></li>
+            <li><i class="lg-state"></i><span data-i18n="exp.legendStateWork">ESTADO CON TRABAJO</span></li>
+            <li><i class="lg-mun"></i><span data-i18n="exp.legendMunicipalityWork">MUNICIPIO CON TRABAJO</span></li>
+            <li><i class="lg-selected"></i><span data-i18n="exp.legendSelected">SELECCIONADO</span></li>
+          </ul>
           <aside class="municipality-sheet" id="municipalitysheet" hidden aria-live="polite"></aside>
         </div>
         <div class="map-status" id="mapstatus">
@@ -331,9 +337,9 @@
 
 <!-- Datos (scripts clásicos, sin cambios) -->
 <script src="mexico-data.js"></script>
-<script src="certificados/manifest.js"></script>
+<script src="certificados/manifest.js?v=mapa-20261231d"></script>
 <!-- App (módulos ES) -->
-<script type="module" src="js/main.js?v=linkedin-20261231c"></script>
+<script type="module" src="js/main.js?v=mapa-20261231d"></script>
 </body>
 </html>
 

@@ -3,10 +3,10 @@
    Búsqueda + crumbs + stats + timeline sincronizada con el mapa
 ============================================================ */
 import { $, norm, esc, accordion } from "./core.js";
-import { t, loc, allv, fmtYM, fmtCoords, getLang } from "./i18n.js?v=linkedin-20261231c";
-import { EXPERIENCIAS } from "./data.js?v=linkedin-20261231c";
-import { state, setFiltro, onFiltro, claveEstado } from "./state.js?v=linkedin-20261231c";
-import { volarAMunicipio, resaltarEstado } from "./mapa.js?v=linkedin-20261231c";
+import { t, loc, allv, fmtYM, fmtCoords, getLang } from "./i18n.js?v=mapa-20261231d";
+import { EXPERIENCIAS } from "./data.js?v=mapa-20261231d";
+import { state, setFiltro, onFiltro, claveEstado } from "./state.js?v=mapa-20261231d";
+import { volarAMunicipio, resaltarEstado } from "./mapa.js?v=mapa-20261231d";
 
 const fmtMeses = m => {
   const y = Math.floor(m / 12), r = m % 12;
@@ -32,7 +32,7 @@ function getFilteredX(){
   else if (state.selPais) list = list.filter(e => norm(e.pais) === norm(state.selPais));
   const q = norm($("#xsearch").value.trim());
   if (q) list = list.filter(e => {
-    const hay = norm([allv(e.puesto), allv(e.empresa), e.sigla, e.estado, e.pais, e.ciudad,
+    const hay = norm([allv(e.puesto), allv(e.empresa), e.sigla, e.estado, e.pais, e.ciudad, e.municipio,
       ...["es","en","pt"].flatMap(l => e.tools[l] || [])].join(" "));
     return hay.includes(q);
   });
@@ -70,7 +70,7 @@ function renderXList(){
           <div class="xmeta"><time>${fmtYM(e.inicio)} — ${e.fin === "actualidad" ? esc(loc(e.dur)) : fmtYM(e.fin)}</time><span class="xdur">${esc(loc(e.dur))}</span><span class="xchev">▾</span></div>
         </div>
         <div class="xp-body"><div class="xp-body-in">
-          <p class="xloc">⌖ ${esc(e.ciudad)}, ${esc(e.estado)}, ${esc(t("exp.paisname"))} · ${fmtCoords(e.coords)}</p>
+          <p class="xloc">⌖ ${esc(e.ciudad)}${e.municipio && e.municipio !== e.ciudad ? `, ${esc(e.municipio)}` : ""}, ${esc(e.estado)}, ${esc(t("exp.paisname"))} · ${fmtCoords(e.coords)}</p>
           <ul>${loc(e.logros).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
           <div class="chips">${loc(e.tools).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
           <button class="locbtn" type="button">${t("exp.vermap")}</button>
@@ -82,7 +82,7 @@ function renderXList(){
     card.addEventListener("mouseleave", () => resaltarEstado(null));
     item.querySelector(".locbtn").addEventListener("click", ev => {
       ev.stopPropagation();
-      volarAMunicipio(e.estado, e.municipio || e.ciudad);
+      volarAMunicipio(e.estado, e.cveGeo || e.municipio || e.ciudad);
       resaltarEstado(e.estado);
       setTimeout(() => resaltarEstado(null), 1600);
     });

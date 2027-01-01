@@ -80,7 +80,9 @@ export function construir(THREEx, opts = {}){
   const group = new T.Group(); const meshes = [];
   datos.forEach(s => {
     const name = s.n.trim();
-    const isJ = opts.jobs ? opts.jobs.has(norm(name)) : false;
+    /* jobs puede traer nombres normalizados (estados) o claves INEGI
+       CVEGEO/CVE_ENT (municipios); se acepta cualquiera de las dos. */
+    const isJ = opts.jobs ? (opts.jobs.has(norm(name)) || opts.jobs.has(s.cveGeo) || opts.jobs.has(s.cveEnt)) : false;
     const fuente = anilloPrincipal(s.g); if (!fuente) return;
     const ring = fuente.map(([lon, lat]) => {
       const [x, y] = PL(lon, lat);
@@ -96,15 +98,17 @@ export function construir(THREEx, opts = {}){
       center: new T.Vector3((wx0 + wx1) / 2, (opts.yOffset || 0) + 1.2, (wz0 + wz1) / 2)
     };
     const shape = new T.Shape(ring.map(([wx, wz]) => new T.Vector2(wx, -wz)));
-    const geo = new T.ExtrudeGeometry(shape, { depth: opts.depth ? opts.depth(isJ) : 1.5, bevelEnabled: false });
-    const m = new T.Mesh(geo, opts.mat ? opts.mat(isJ) : new T.MeshStandardMaterial({ color: 0x3B82F6 }));
+    const geo = new T.ExtrudeGeometry(shape, { depth: opts.depth ? opts.depth(isJ, s) : 1.5, bevelEnabled: false });
+    const m = new T.Mesh(geo, opts.mat ? opts.mat(isJ, s) : new T.MeshStandardMaterial({ color: 0x3B82F6 }));
     m.rotation.x = -Math.PI / 2;
     m.position.y = opts.yOffset || 0;
     if (opts.edges) {
+      const edgeColor = typeof opts.edgeColor === "function" ? opts.edgeColor(isJ, s) : opts.edgeColor;
+      const edgeOpacity = typeof opts.edgeOpacity === "function" ? opts.edgeOpacity(isJ, s) : opts.edgeOpacity;
       m.add(new T.LineSegments(new T.EdgesGeometry(geo),
-        new T.LineBasicMaterial({ color: opts.edgeColor || 0x06B6D4, transparent: true, opacity: opts.edgeOpacity ?? .35 })));
+        new T.LineBasicMaterial({ color: edgeColor || 0x06B6D4, transparent: true, opacity: edgeOpacity ?? .35 })));
     }
-    m.userData = datosMalla;
+    m.userData = { ...datosMalla, ...(opts.clasificar ? opts.clasificar(s, isJ) : {}) };
     group.add(m); meshes.push(m);
   });
   return { group, meshes, L };
