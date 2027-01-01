@@ -4,7 +4,7 @@
    La URL se completa en <html data-visits-endpoint="…"> tras
    publicar el Worker de Cloudflare.
 ============================================================ */
-import { getLang, t } from "./i18n.js?v=mejoras-20261231e";
+import { getLang, t } from "./i18n.js?v=responsive-20261231f";
 
 const ROOT = document.documentElement;
 const CARD = document.getElementById("visitstats");

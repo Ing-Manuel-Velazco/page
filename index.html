@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=mejoras-20261231e">
+<link rel="stylesheet" href="css/styles.css?v=responsive-20261231f">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <noscript><style>.hr,.reveal{opacity:1!important;transform:none!important}#boot{display:none!important}</style></noscript>
 </head>
@@ -84,12 +84,21 @@
           <a class="btn ghost" href="#contacto" data-i18n="hero.cta2">ESTABLECER CONTACTO</a>
         </div>
       </div>
-      <aside class="hero-metrics hr" style="transition-delay:.48s" aria-label="Métricas profesionales">
-        <p class="visit-kicker" data-i18n="hero.metricsKicker">TRAYECTORIA VERIFICABLE</p>
-        <div class="hero-metric"><b>5</b><span data-i18n="hero.mExp">EXPERIENCIAS</span></div>
-        <div class="hero-metric"><b>3</b><span data-i18n="hero.mStates">ESTADOS CON TRABAJO</span></div>
-        <div class="hero-metric"><b>32</b><span data-i18n="hero.mCerts">CERTIFICADOS</span></div>
-      </aside>
+      <div class="hero-side">
+        <aside class="hero-metrics hr" style="transition-delay:.48s" aria-label="Métricas profesionales">
+          <p class="visit-kicker" data-i18n="hero.metricsKicker">TRAYECTORIA VERIFICABLE</p>
+          <div class="hero-metrics-row">
+            <div class="hero-metric"><b>5</b><span data-i18n="hero.mExp">EXPERIENCIAS</span></div>
+            <div class="hero-metric"><b>3</b><span data-i18n="hero.mStates">ESTADOS CON TRABAJO</span></div>
+            <div class="hero-metric"><b>32</b><span data-i18n="hero.mCerts">CERTIFICADOS</span></div>
+          </div>
+        </aside>
+        <aside class="visit-card hero-visits hr" style="transition-delay:.56s" id="visitstats" hidden aria-live="polite">
+          <p class="visit-kicker" data-i18n="visits.kicker">ALCANCE DEL PORTAFOLIO</p>
+          <h2 data-i18n="visits.title">VISITAS POR PAÍS</h2>
+          <div class="visit-list" id="visitlist"></div>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
@@ -350,19 +359,14 @@
     <span>© <span id="yr">2026</span> JOSÉ MANUEL VELAZCO OCHOA</span>
     <span data-i18n="foot.role">INGENIERO TOPÓGRAFO GEOMÁTICO</span>
     <span data-i18n="foot.made">HECHO EN COLIMA, MX ⌖</span>
-    <aside class="visit-card footer-visits" id="visitstats" hidden aria-live="polite">
-      <p class="visit-kicker" data-i18n="visits.kicker">ALCANCE DEL PORTAFOLIO</p>
-      <h2 data-i18n="visits.title">VISITAS POR PAÍS</h2>
-      <div class="visit-list" id="visitlist"></div>
-    </aside>
   </div>
 </footer>
 
 <!-- Datos (scripts clásicos, sin cambios) -->
 <script src="mexico-data.js"></script>
-<script src="certificados/manifest.js?v=mejoras-20261231e"></script>
+<script src="certificados/manifest.js?v=responsive-20261231f"></script>
 <!-- App (módulos ES) -->
-<script type="module" src="js/main.js?v=mejoras-20261231e"></script>
+<script type="module" src="js/main.js?v=responsive-20261231f"></script>
 </body>
 </html>
 

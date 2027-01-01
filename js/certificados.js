@@ -9,9 +9,8 @@
      placeholder "SIN VISTA" y sigue visible y clicable.
 ============================================================ */
 // Debe compartir la misma instancia de core que main.js: ahí se inicializa el modal.
-import { $, norm, esc, openModal } from "./core.js?v=mejoras-20261231e";
-import { t } from "./i18n.js?v=mejoras-20261231e";
-import { cargarMedia, liberarMedia } from "./media.js?v=mejoras-20261231e";
+import { $, norm, esc, openModal } from "./core.js?v=responsive-20261231f";
+import { t } from "./i18n.js?v=responsive-20261231f";
 
 const CARPETA = "certificados";
 const POR_PAGINA = 8;
@@ -36,11 +35,35 @@ function parseArchivo(f){
   const { codigo, texto } = parseFecha(datePart);
   return { institucion: inst.trim(), nombre: name.trim(), fecha: codigo, fechaTexto: texto, serial: serial.trim() };
 }
+/* Manifiesto claro: nombre, empresa, fechaEmision (AAAA-MM),
+   mesAno, archivo descriptivo y serie opcional.
+   archivoAnterior = respaldo temporal de los nombres viejos. */
 const construirItem = item => {
-  if (typeof item === "string") return { id: 0, ...parseArchivo(item), src: `${CARPETA}/${item}` };
-  const { recurso, ...datos } = item;
-  return { id: 0, ...datos, recurso };
+  if (typeof item === "string") return { id: 0, ...parseArchivo(item), archivo: item };
+  return {
+    id: 0,
+    nombre: item.nombre || "",
+    institucion: item.empresa || item.institucion || "",
+    fecha: item.fechaEmision || item.fecha || "",
+    fechaTexto: item.mesAno || item.fechaTexto || "",
+    serial: item.serie || item.serial || "",
+    archivo: item.archivo || "",
+    archivoAnterior: item.archivoAnterior || ""
+  };
 };
+/* Carga la imagen descriptiva; si aún no se sube, usa el nombre anterior. */
+function cargarCertificado(img, c, onFail){
+  const candidatos = [c.archivo, c.archivoAnterior].filter(Boolean)
+    .map(a => `${CARPETA}/${encodeURIComponent(a)}`);
+  let i = 0;
+  const intentar = () => {
+    if (i >= candidatos.length) { onFail(); return; }
+    img.onerror = () => { i++; intentar(); };
+    img.onload = () => { img.onerror = null; img.classList.add("ld"); };
+    img.src = candidatos[i];
+  };
+  intentar();
+}
 
 const grid = $("#certgrid"), nores = $("#nores"), sugg = $("#sugg"),
       filters = $("#certfilters"), fyear = $("#fyear"), fiss = $("#fiss"), fsearch = $("#fsearch"),
@@ -129,7 +152,6 @@ function renderGrid(){
   if (currentPage > totalPages) currentPage = totalPages;
   const start = (currentPage - 1) * POR_PAGINA;
   const items = filtered.slice(start, start + POR_PAGINA);
-  grid.querySelectorAll("img").forEach(liberarMedia);
   grid.innerHTML = ""; pagination.innerHTML = ""; pgcount.textContent = "";
   nores.style.display = filtered.length ? "none" : "block";
   if (!filtered.length) { sugg.textContent = `${t("cert.try")} ${CERTS.slice(0, 3).map(c => c.nombre.split(" ")[0]).join(", ")}`; }
@@ -149,14 +171,11 @@ function renderGrid(){
       </div>
       <h3>${esc(c.nombre)}</h3>
       <div class="ct-foot">
-        ${c.serial ? `<span class="ct-ser">№ ${esc(c.serial)}</span>` : "<span></span>"}
+        <span class="ct-ser">${esc(c.fechaTexto || year)}${c.serial ? ` · № ${esc(c.serial)}` : ""}</span>
         <button class="ct-view" type="button">⊕ ${t("cert.ver")}</button>
       </div>`;
     const img = card.querySelector(".cert-thumb img");
-    img.addEventListener("load", () => img.classList.add("ld"));
-    /* FIX: ante 404, placeholder visible en lugar de ocultar la tarjeta */
-    img.addEventListener("error", () => fallbackThumb(img, year));
-    cargarMedia(img, c.recurso).then(() => img.classList.add("ld")).catch(() => fallbackThumb(img, year));
+    cargarCertificado(img, c, () => fallbackThumb(img, year));
     card.addEventListener("click", () => openModalCert(c));
     card.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModalCert(c); }
@@ -213,10 +232,7 @@ function openModalCert(c){
   const foot = `${t("cert.view")}${c.institucion ? " · " + esc(c.institucion) : ""}`;
   const box = openModal(head, `<img alt="${esc(c.nombre)}" decoding="async" draggable="false">`, foot);
   const image = box.querySelector("img");
-  image.addEventListener("error", () => {
-    box.innerHTML = `<div class="img-error">${t("cert.imgerr")}</div>`;
-  });
-  cargarMedia(image, c.recurso).catch(() => { box.innerHTML = `<div class="img-error">${t("cert.imgerr")}</div>`; });
+  cargarCertificado(image, c, () => { box.innerHTML = `<div class="img-error">${t("cert.imgerr")}</div>`; });
 }
 
 /* ---------- init ---------- */
@@ -226,7 +242,7 @@ export function initCerts(){
     console.warn("[certificados] manifest.js ausente o vacío: galería no inicializada.");
     return;
   }
-  CERTS = m.filter(x => x && (x.recurso || x.archivo)).map(construirItem)
+  CERTS = m.filter(x => x && (x.archivo || x.archivoAnterior)).map(construirItem)
            .sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
   CERTS.forEach((c, i) => c.id = i + 1);
   filters.style.display = "flex";

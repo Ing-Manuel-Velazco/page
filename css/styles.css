@@ -416,3 +416,61 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 .hero-metric span{font:500 .68rem var(--mono);letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
 .footer-visits{justify-self:auto;align-self:auto;width:min(100%,330px);margin:0}
 @media(max-width:560px){.logo em{display:none}.hero-metric b{font-size:1.7rem}.h-cta .btn{flex:1 1 auto;justify-content:center}}
+
+/* ---------- responsive ordenado: visitas en inicio + adaptación total ---------- */
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video{max-width:100%}
+.hero-side{display:grid;gap:1rem;align-content:center;min-width:0;width:min(100%,350px);justify-self:end}
+.hero-side .hero-metrics,.hero-side .visit-card{width:100%;max-width:none;margin:0;justify-self:stretch;align-self:auto}
+.hero-metrics-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.hero-metrics-row .hero-metric{display:grid;gap:.3rem;padding:.65rem 0 .1rem}
+.hero-metrics-row .hero-metric b{min-width:0;font-size:1.65rem}
+.hero-metrics-row .hero-metric span{font-size:.58rem;letter-spacing:.1em;line-height:1.45}
+.cert-grid{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.skills{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.c-info{min-width:0}.c-info b{overflow-wrap:anywhere}
+.ct-ser{overflow-wrap:anywhere}
+@media(max-width:1200px){
+ .hero-grid,.hero-grid.has-visits{grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:2.2rem}
+ .xpmap-grid.show-work{grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr)}
+}
+@media(max-width:960px){
+ .hero{min-height:auto;padding-top:6.2rem}
+ .hero-grid,.hero-grid.has-visits{grid-template-columns:minmax(0,1fr);gap:1.6rem;align-items:start}
+ .hero-side{justify-self:stretch;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:stretch}
+ .hero-grid.has-visits .h1{font-size:clamp(2.9rem,9vw,4.8rem)}
+ .xpmap-grid,.xpmap-grid.show-work,.pf-grid,.edu,.c-grid{grid-template-columns:minmax(0,1fr)}
+ .pf-photo{max-width:440px;margin-inline:auto;width:100%}
+ .nav{gap:.6rem}
+}
+@media(max-width:768px){
+ section{padding-block:3.6rem}
+ .shead{flex-wrap:wrap;gap:.7rem}
+ .map-status{flex-wrap:wrap;gap:.8rem}
+ .ct-bar{display:grid;grid-template-columns:1fr 1fr}
+ .ct-bar input{grid-column:1/-1;min-width:0}
+ .ct-bar select,.ct-clear{width:100%}
+ .c-card{flex-wrap:wrap}
+ .modal-in{width:min(94vw,760px);max-height:92svh;overflow:auto}
+ .award{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .wrap{padding-inline:1rem}
+ .hero{padding-top:5.6rem}
+ .hero .wrap{padding-top:1.4rem;padding-bottom:2.2rem}
+ .h1,.hero-grid.has-visits .h1{font-size:clamp(2.45rem,13vw,3.4rem);line-height:1.02}
+ .hero-grid.has-visits .h1 span{white-space:normal}
+ .h-cta{display:grid;grid-template-columns:1fr}
+ .h-cta .btn{width:100%;justify-content:center;text-align:center}
+ .hero-side{grid-template-columns:minmax(0,1fr)}
+ .hero-metrics-row{gap:.45rem}
+ .hero-metrics-row .hero-metric b{font-size:1.45rem}
+ .lang button{padding-inline:.45rem}
+ .logo{font-size:.82rem}
+ .cert-grid{grid-template-columns:minmax(0,1fr)}
+ .ct-bar{grid-template-columns:minmax(0,1fr)}
+ .pagination{flex-wrap:wrap;justify-content:center}
+ .map-legend{flex-wrap:wrap}
+ .dmeta,.c-status{flex-wrap:wrap}
+ footer .wrap{display:grid;gap:.6rem;text-align:left}
+}

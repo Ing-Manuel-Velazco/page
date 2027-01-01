@@ -2,14 +2,14 @@
    js/main.js — Punto de entrada (módulo ES)
 ============================================================ */
 import { $, RM, initTheme, initBoot, initReveals, initScrollProgress, initNav,
-         initModal, initAccordionResize, initProteccion } from "./core.js?v=mejoras-20261231e";
-import { initI18n, t } from "./i18n.js?v=mejoras-20261231e";
-import { initMapa } from "./mapa.js?v=mejoras-20261231e";
-import { initTrayectoria } from "./trayectoria.js?v=mejoras-20261231e";
-import { initCerts } from "./certificados.js?v=mejoras-20261231e";
-import { initVerificacion } from "./verificacion.js?v=mejoras-20261231e";
-import { initVisitas } from "./visitas.js?v=mejoras-20261231e";
-import { cargarMedia } from "./media.js?v=mejoras-20261231e";
+         initModal, initAccordionResize, initProteccion } from "./core.js?v=responsive-20261231f";
+import { initI18n, t } from "./i18n.js?v=responsive-20261231f";
+import { initMapa } from "./mapa.js?v=responsive-20261231f";
+import { initTrayectoria } from "./trayectoria.js?v=responsive-20261231f";
+import { initCerts } from "./certificados.js?v=responsive-20261231f";
+import { initVerificacion } from "./verificacion.js?v=responsive-20261231f";
+import { initVisitas } from "./visitas.js?v=responsive-20261231f";
+import { cargarMedia } from "./media.js?v=responsive-20261231f";
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
