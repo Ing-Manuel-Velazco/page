@@ -1,15 +1,14 @@
 /* ============================================================
-   js/visitas.js — tarjeta pública de visitas agregadas
+   js/visitas.js — tarjeta pública de visitas agregadas (en el pie de página)
    No recopila IP, identidad, cookies ni ubicación exacta.
    La URL se completa en <html data-visits-endpoint="…"> tras
    publicar el Worker de Cloudflare.
 ============================================================ */
-import { getLang, t } from "./i18n.js?v=mapa-20261231d";
+import { getLang, t } from "./i18n.js?v=mejoras-20261231e";
 
 const ROOT = document.documentElement;
 const CARD = document.getElementById("visitstats");
 const LIST = document.getElementById("visitlist");
-const GRID = document.getElementById("hero-grid");
 const ENDPOINT = (ROOT.dataset.visitsEndpoint || "").trim().replace(/\/$/, "");
 const READY = /^https:\/\//.test(ENDPOINT) && !/your-|example|pendiente/i.test(ENDPOINT);
 let latest = [];
@@ -43,7 +42,6 @@ function render(items, animate = false){
   row.append(icon, name, count);
   LIST.replaceChildren(row);
   CARD.hidden = false;
-  GRID?.classList.add("has-visits");
 }
 
 function iniciarCarrusel(){

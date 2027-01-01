@@ -3,10 +3,10 @@
    Búsqueda + crumbs + stats + timeline sincronizada con el mapa
 ============================================================ */
 import { $, norm, esc, accordion } from "./core.js";
-import { t, loc, allv, fmtYM, fmtCoords, getLang } from "./i18n.js?v=mapa-20261231d";
-import { EXPERIENCIAS } from "./data.js?v=mapa-20261231d";
-import { state, setFiltro, onFiltro, claveEstado } from "./state.js?v=mapa-20261231d";
-import { volarAMunicipio, resaltarEstado } from "./mapa.js?v=mapa-20261231d";
+import { t, loc, allv, fmtYM, fmtCoords, getLang } from "./i18n.js?v=mejoras-20261231e";
+import { EXPERIENCIAS } from "./data.js?v=mejoras-20261231e";
+import { state, setFiltro, onFiltro, claveEstado } from "./state.js?v=mejoras-20261231e";
+import { volarAMunicipio, resaltarEstado } from "./mapa.js?v=mejoras-20261231e";
 
 const fmtMeses = m => {
   const y = Math.floor(m / 12), r = m % 12;

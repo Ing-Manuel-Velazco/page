@@ -113,8 +113,18 @@ export function initNav(){
   }), { rootMargin: "-40% 0px -55% 0px" });
   $$("main section[id]").forEach(s => nio.observe(s));
 
+  const nav = $(".nav"), toggle = $("#navtoggle");
+  const cerrarMenu = () => { nav?.classList.remove("open"); toggle?.setAttribute("aria-expanded", "false"); };
+  toggle?.addEventListener("click", () => {
+    const abierto = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(abierto));
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape") cerrarMenu(); });
+  addEventListener("resize", () => { if (innerWidth > 960) cerrarMenu(); });
+
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    cerrarMenu();
     const hash = a.getAttribute("href");
     if (hash.length < 2 || !document.querySelector(hash)) return;
     e.preventDefault(); navegarA(hash); history.replaceState(null, "", hash);

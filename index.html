@@ -5,11 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>José Manuel Velazco Ochoa · Ingeniero Topógrafo Geomático</title>
 <meta name="description" content="Portafolio profesional de José Manuel Velazco Ochoa — Ingeniero Topógrafo Geomático. AutoCAD Civil 3D, levantamientos topográficos, secciones y cálculo de volúmenes. SIG y cartografía con ArcGIS Pro y QGIS. SEDENA, Proyecto Tren México-Querétaro.">
+<link rel="canonical" href="https://ing-manuel-velazco.github.io/page/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="José Manuel Velazco Ochoa · Geomática">
+<meta property="og:title" content="José Manuel Velazco Ochoa · Ingeniero Topógrafo Geomático">
+<meta property="og:description" content="AutoCAD Civil 3D, levantamientos topográficos, secciones y cálculo de volúmenes. SIG y cartografía con ArcGIS Pro y QGIS. SEDENA · Proyecto Tren México-Querétaro.">
+<meta property="og:url" content="https://ing-manuel-velazco.github.io/page/">
+<meta property="og:image" content="https://ing-manuel-velazco.github.io/page/6b99b39d3736063f69e70e6f.png">
+<meta property="og:image:alt" content="José Manuel Velazco Ochoa, Ingeniero Topógrafo Geomático">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="José Manuel Velazco Ochoa · Ingeniero Topógrafo Geomático">
+<meta name="twitter:description" content="Civil 3D, secciones, volúmenes, SIG y cartografía. SEDENA · Proyecto Tren México-Querétaro.">
+<meta name="twitter:image" content="https://ing-manuel-velazco.github.io/page/6b99b39d3736063f69e70e6f.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"José Manuel Velazco Ochoa","jobTitle":"Ingeniero Topógrafo Geomático","url":"https://ing-manuel-velazco.github.io/page/","image":"https://ing-manuel-velazco.github.io/page/6b99b39d3736063f69e70e6f.png","sameAs":["https://www.linkedin.com/in/josemanuelvelazcoochoa/","https://github.com/Ing-Manuel-Velazco"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad de Colima"},"worksFor":{"@type":"Organization","name":"Secretaría de la Defensa Nacional (SEDENA)"},"knowsAbout":["AutoCAD Civil 3D","Levantamientos topográficos","Secciones transversales","Cálculo de volúmenes","SIG","Cartografía digital","ArcGIS Pro","QGIS","GNSS"],"address":{"@type":"PostalAddress","addressLocality":"Santa Lucía, Zumpango","addressRegion":"Estado de México","addressCountry":"MX"}}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%233B82F6' stroke-width='2'/><path d='M16 1v9M16 22v9M1 16h9M22 16h9' stroke='%233B82F6' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=mapa-20261231d">
+<link rel="stylesheet" href="css/styles.css?v=mejoras-20261231e">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <noscript><style>.hr,.reveal{opacity:1!important;transform:none!important}#boot{display:none!important}</style></noscript>
 </head>
@@ -35,7 +49,8 @@
 
 <header class="nav">
   <a class="logo" href="#inicio">J·VELAZCO <em>GEOMÁTICA</em></a>
-  <ul>
+  <button class="nav-toggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Abrir menú" data-i18n-aria="nav.menu"><span></span><span></span><span></span></button>
+  <ul id="navmenu">
     <li><a href="#perfil" data-i18n="nav.perfil">PERFIL</a></li>
     <li><a href="#experiencia" data-i18n="nav.experiencia">EXPERIENCIA</a></li>
     <li><a href="#educacion" data-i18n="nav.educacion">EDUCACIÓN</a></li>
@@ -61,16 +76,19 @@
       <div class="hero-copy">
         <h1 class="h1 hr" style="transition-delay:.1s"><span>JOSÉ MANUEL</span><span>VELAZCO OCHOA</span></h1>
         <p class="h-role hr" style="transition-delay:.24s" data-i18n="hero.role">INGENIERO TOPÓGRAFO GEOMÁTICO</p>
+        <p class="h-specialty hr" style="transition-delay:.32s" data-i18n="hero.specialty">AutoCAD Civil 3D · Secciones y volúmenes · SIG y cartografía con ArcGIS Pro y QGIS</p>
         <p class="h-availability hr" style="transition-delay:.38s"><i></i><span data-i18n="hero.pill1">SEDENA · TREN MÉXICO-QUERÉTARO</span></p>
         <div class="h-cta hr" style="transition-delay:.6s">
           <a class="btn primary" href="#experiencia" data-i18n="hero.cta1">VER TRAYECTORIA ↓</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/josemanuelvelazcoochoa/" target="_blank" rel="noopener" data-i18n="hero.linkedin">LINKEDIN ↗</a>
           <a class="btn ghost" href="#contacto" data-i18n="hero.cta2">ESTABLECER CONTACTO</a>
         </div>
       </div>
-      <aside class="visit-card hr" id="visitstats" style="transition-delay:.48s" hidden aria-live="polite">
-        <p class="visit-kicker" data-i18n="visits.kicker">ALCANCE DEL PORTAFOLIO</p>
-        <h2 data-i18n="visits.title">VISITAS POR PAÍS</h2>
-        <div class="visit-list" id="visitlist"></div>
+      <aside class="hero-metrics hr" style="transition-delay:.48s" aria-label="Métricas profesionales">
+        <p class="visit-kicker" data-i18n="hero.metricsKicker">TRAYECTORIA VERIFICABLE</p>
+        <div class="hero-metric"><b>5</b><span data-i18n="hero.mExp">EXPERIENCIAS</span></div>
+        <div class="hero-metric"><b>3</b><span data-i18n="hero.mStates">ESTADOS CON TRABAJO</span></div>
+        <div class="hero-metric"><b>32</b><span data-i18n="hero.mCerts">CERTIFICADOS</span></div>
       </aside>
     </div>
   </div>
@@ -332,14 +350,19 @@
     <span>© <span id="yr">2026</span> JOSÉ MANUEL VELAZCO OCHOA</span>
     <span data-i18n="foot.role">INGENIERO TOPÓGRAFO GEOMÁTICO</span>
     <span data-i18n="foot.made">HECHO EN COLIMA, MX ⌖</span>
+    <aside class="visit-card footer-visits" id="visitstats" hidden aria-live="polite">
+      <p class="visit-kicker" data-i18n="visits.kicker">ALCANCE DEL PORTAFOLIO</p>
+      <h2 data-i18n="visits.title">VISITAS POR PAÍS</h2>
+      <div class="visit-list" id="visitlist"></div>
+    </aside>
   </div>
 </footer>
 
 <!-- Datos (scripts clásicos, sin cambios) -->
 <script src="mexico-data.js"></script>
-<script src="certificados/manifest.js?v=mapa-20261231d"></script>
+<script src="certificados/manifest.js?v=mejoras-20261231e"></script>
 <!-- App (módulos ES) -->
-<script type="module" src="js/main.js?v=mapa-20261231d"></script>
+<script type="module" src="js/main.js?v=mejoras-20261231e"></script>
 </body>
 </html>
 

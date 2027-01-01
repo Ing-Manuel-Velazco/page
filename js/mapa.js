@@ -5,10 +5,10 @@
 ============================================================ */
 import * as THREE from "three";
 import { $, norm, esc, accordion, RM } from "./core.js";
-import { t, loc, fmtYM, getLang } from "./i18n.js?v=mapa-20261231d";
-import { EXPERIENCIAS } from "./data.js?v=mapa-20261231d";
-import { state, setFiltro, onFiltro, claveEstado, claveMunicipio } from "./state.js?v=mapa-20261231d";
-import { cargarEstados, construir, desdeGeoJSON, layout } from "./geo3d.js?v=mapa-20261231d";
+import { t, loc, fmtYM, getLang } from "./i18n.js?v=mejoras-20261231e";
+import { EXPERIENCIAS } from "./data.js?v=mejoras-20261231e";
+import { state, setFiltro, onFiltro, claveEstado, claveMunicipio } from "./state.js?v=mejoras-20261231e";
+import { cargarEstados, construir, desdeGeoJSON, layout } from "./geo3d.js?v=mejoras-20261231e";
 
 const DEF = { theta: .65, phi: .75, radius: 95 };
 const MIN_RADIUS = 10;

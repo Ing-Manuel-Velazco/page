@@ -9,9 +9,9 @@
      placeholder "SIN VISTA" y sigue visible y clicable.
 ============================================================ */
 // Debe compartir la misma instancia de core que main.js: ahí se inicializa el modal.
-import { $, norm, esc, openModal } from "./core.js?v=mapa-20261231d";
-import { t } from "./i18n.js?v=mapa-20261231d";
-import { cargarMedia, liberarMedia } from "./media.js?v=mapa-20261231d";
+import { $, norm, esc, openModal } from "./core.js?v=mejoras-20261231e";
+import { t } from "./i18n.js?v=mejoras-20261231e";
+import { cargarMedia, liberarMedia } from "./media.js?v=mejoras-20261231e";
 
 const CARPETA = "certificados";
 const POR_PAGINA = 8;
