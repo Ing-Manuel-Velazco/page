@@ -3,8 +3,8 @@
    Búsqueda + crumbs + stats + timeline sincronizada con el mapa
 ============================================================ */
 import { $, norm, esc, accordion } from "./core.js";
-import { t, loc, allv, fmtYM, fmtCoords, getLang } from "./i18n.js?v=asset-obscure-20260924a";
-import { EXPERIENCIAS } from "./data.js?v=geo-20260921g";
+import { t, loc, allv, fmtYM, fmtCoords, getLang } from "./i18n.js?v=linkedin-20261231";
+import { EXPERIENCIAS } from "./data.js?v=linkedin-20261231";
 import { state, setFiltro, onFiltro } from "./state.js?v=geo-20260921g";
 import { volarAMunicipio, resaltarEstado } from "./mapa.js?v=asset-obscure-20260924a";
 
@@ -21,6 +21,7 @@ function renderStats(){
     `<span class="stat stat-total"><span>${t("exp.totalExperience")}</span><b>${fmtMeses(total)}</b></span>`;
 }
 const meses = (a, b) => {
+  if (b === "actualidad") { const n = new Date(); b = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}`; }
   const [ay, am] = a.split("-").map(Number), [by, bm] = b.split("-").map(Number);
   return (by - ay) * 12 + (bm - am) + 1;
 };
@@ -66,7 +67,7 @@ function renderXList(){
       <div class="xp-card">
         <div class="xh">
           <div><h3>${esc(loc(e.puesto))}</h3><p class="org">${esc(loc(e.empresa))}${e.sigla ? ` <em>(${esc(e.sigla)})</em>` : ""}</p></div>
-          <div class="xmeta"><time>${fmtYM(e.inicio)} — ${fmtYM(e.fin)}</time><span class="xdur">${esc(loc(e.dur))}</span><span class="xchev">▾</span></div>
+          <div class="xmeta"><time>${fmtYM(e.inicio)} — ${e.fin === "actualidad" ? esc(loc(e.dur)) : fmtYM(e.fin)}</time><span class="xdur">${esc(loc(e.dur))}</span><span class="xchev">▾</span></div>
         </div>
         <div class="xp-body"><div class="xp-body-in">
           <p class="xloc">⌖ ${esc(e.ciudad)}, ${esc(e.estado)}, ${esc(t("exp.paisname"))} · ${fmtCoords(e.coords)}</p>

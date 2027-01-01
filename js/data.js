@@ -8,6 +8,18 @@
      ciudad Cuauhtémoc, Colima; 2 logros re-redactados.
 ============================================================ */
 export const EXPERIENCIAS = [
+  { inicio: "2026-10", fin: "actualidad",
+    dur: { es: "actualidad", en: "present", pt: "atual" },
+    pais: "México", estado: "Estado de México", ciudad: "Santa Lucía", coords: [19.75, -99.03],
+    puesto: { es: "Auxiliar Técnico de Topografía", en: "Surveying Technical Assistant", pt: "Auxiliar Técnico de Topografia" },
+    empresa: { es: "Secretaría de la Defensa Nacional · Proyecto Tren México-Querétaro", en: "National Defense Secretariat · Mexico-Querétaro Train Project", pt: "Secretaria de Defesa Nacional · Projeto Trem México-Querétaro" },
+    sigla: "SEDENA",
+    logros: {
+      es: ["Elaboración de planos de proyecto y secciones de construcción en AutoCAD Civil 3D.", "Revisión y validación de levantamientos topográficos.", "Cálculo de volúmenes de terracerías y apoyo en el control de avance de obra.", "Apoyo técnico en la ejecución de obras transversales."],
+      en: ["Preparation of project drawings and construction cross sections in AutoCAD Civil 3D.", "Review and validation of topographic surveys.", "Earthwork volume calculations and support in works progress control.", "Technical support in the execution of cross-drainage structures."],
+      pt: ["Elaboração de desenhos de projeto e seções de construção no AutoCAD Civil 3D.", "Revisão e validação de levantamentos topográficos.", "Cálculo de volumes de terraplenagem e apoio no controle do avanço da obra.", "Apoio técnico na execução de obras transversais."]
+    },
+    tools: { es: ["AutoCAD Civil 3D", "Secciones transversales", "Cálculo de volúmenes", "Terracerías", "Obras transversales"], en: ["AutoCAD Civil 3D", "Cross sections", "Volume calculation", "Earthworks", "Cross-drainage structures"], pt: ["AutoCAD Civil 3D", "Seções transversais", "Cálculo de volumes", "Terraplenagem", "Obras transversais"] } },
   { inicio: "2025-10", fin: "2025-10",
     dur: { es: "1 mes", en: "1 month", pt: "1 mês" },
     pais: "México", estado: "Jalisco", ciudad: "Zapopan", coords: [20.721, -103.391],
@@ -30,7 +42,7 @@ export const EXPERIENCIAS = [
     logros: {
       es: ["Desarrollé y validé una metodología para la ubicación óptima de estaciones de monitoreo de calidad del aire, mediante análisis geoespacial y datos territoriales.", "Realicé levantamientos de datos geográficos, cartografía temática y bases de datos geoespaciales para análisis geoambientales e informes técnicos del estado de Colima."],
       en: ["Developed and validated a methodology for the optimal placement of air-quality monitoring stations through geospatial analysis and territorial data.", "Carried out geographic data surveys, thematic cartography and geospatial databases for geo-environmental analyses and technical reports of the state of Colima."],
-      pt: ["Desenvolvi e validei uma metodologia para a localização ideal de estaciones de monitoramento da qualidade do ar, por meio de análise geoespacial e dados territoriais.", "Realizei levantamentos de dados geográficos, cartografia temática e bancos de dados geoespaciais para análises geoambientais e relatórios técnicos do estado de Colima."]
+      pt: ["Desenvolvi e validei uma metodologia para a localização ideal de estações de monitoramento da qualidade do ar, por meio de análise geoespacial e dados territoriais.", "Realizei levantamentos de dados geográficos, cartografia temática e bancos de dados geoespaciais para análises geoambientais e relatórios técnicos do estado de Colima."]
     },
     tools: { es: ["ArcGIS Pro", "Cartografía temática", "Geodatabases", "Análisis espacial"], en: ["ArcGIS Pro", "Thematic cartography", "Geodatabases", "Spatial analysis"], pt: ["ArcGIS Pro", "Cartografia temática", "Geodatabases", "Análise espacial"] } },
 
