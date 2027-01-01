@@ -22,14 +22,14 @@ export const EXPERIENCIAS = [
     tools: { es: ["AutoCAD Civil 3D", "Secciones transversales", "Cálculo de volúmenes", "Terracerías", "Obras transversales"], en: ["AutoCAD Civil 3D", "Cross sections", "Volume calculation", "Earthworks", "Cross-drainage structures"], pt: ["AutoCAD Civil 3D", "Seções transversais", "Cálculo de volumes", "Terraplenagem", "Obras transversais"] } },
   { inicio: "2025-10", fin: "2025-10",
     dur: { es: "1 mes", en: "1 month", pt: "1 mês" },
-    pais: "México", estado: "Jalisco", ciudad: "Zapopan", coords: [20.721, -103.391],
+    pais: "México", estado: "Jalisco", ciudad: "Guadalajara", coords: [20.67, -103.35],
     puesto: { es: "Cadista / Dibujante CAD", en: "CAD Draftsman", pt: "Desenhista / Cadista CAD" },
-    empresa: { es: "Secretaría de la Defensa Nacional", en: "National Defense Secretariat", pt: "Secretaria de Defesa Nacional" },
+    empresa: { es: "Secretaría de la Defensa Nacional · Base Aérea Militar No. 5", en: "National Defense Secretariat · Military Air Base No. 5", pt: "Secretaria de Defesa Nacional · Base Aérea Militar Nº 5" },
     sigla: "SEDENA",
     logros: {
-      es: ["Apoyé en la elaboración y actualización de planos técnicos mediante herramientas CAD.", "Participé en cálculos volumétricos y análisis de nivelación como apoyo a trabajos relacionados con el terreno."],
-      en: ["Supported the preparation and updating of technical drawings using CAD tools.", "Took part in volume calculations and leveling analysis as support for terrain-related work."],
-      pt: ["Apoiei na elaboração e atualização de desenhos técnicos por meio de ferramentas CAD.", "Participei de cálculos volumétricos e análises de nivelamento como apoio a trabalhos relacionados ao terreno."]
+      es: ["Proyecto Base Aérea Militar No. 5, en Guadalajara, Jalisco.", "Apoyé en la elaboración y actualización de planos técnicos mediante herramientas CAD.", "Participé en cálculos volumétricos y análisis de nivelación como apoyo a trabajos relacionados con el terreno."],
+      en: ["Military Air Base No. 5 project, in Guadalajara, Jalisco.", "Supported the preparation and updating of technical drawings using CAD tools.", "Took part in volume calculations and leveling analysis as support for terrain-related work."],
+      pt: ["Projeto Base Aérea Militar Nº 5, em Guadalajara, Jalisco.", "Apoiei na elaboração e atualização de desenhos técnicos por meio de ferramentas CAD.", "Participei de cálculos volumétricos e análises de nivelamento como apoio a trabalhos relacionados ao terreno."]
     },
     tools: { es: ["AutoCAD Civil 3D", "Modelado de superficies", "Cálculo volumétrico"], en: ["AutoCAD Civil 3D", "Surface modeling", "Volume calculation"], pt: ["AutoCAD Civil 3D", "Modelagem de superfícies", "Cálculo volumétrico"] } },
 
@@ -37,12 +37,12 @@ export const EXPERIENCIAS = [
     dur: { es: "3 años", en: "3 years", pt: "3 anos" },
     pais: "México", estado: "Colima", ciudad: "Colima", coords: [19.24, -103.72],
     puesto: { es: "Becario de Investigación", en: "Research Fellow", pt: "Bolsista de Pesquisa" },
-    empresa: { es: "Sistema Nacional de Investigadores", en: "National System of Researchers", pt: "Sistema Nacional de Pesquisadores" },
+    empresa: { es: "CONAHCYT · Sistema Nacional de Investigadores (SNI)", en: "CONAHCYT · National System of Researchers (SNI)", pt: "CONAHCYT · Sistema Nacional de Pesquisadores (SNI)" },
     sigla: "CONAHCYT",
     logros: {
-      es: ["Desarrollé y validé una metodología para la ubicación óptima de estaciones de monitoreo de calidad del aire, mediante análisis geoespacial y datos territoriales.", "Realicé levantamientos de datos geográficos, cartografía temática y bases de datos geoespaciales para análisis geoambientales e informes técnicos del estado de Colima."],
-      en: ["Developed and validated a methodology for the optimal placement of air-quality monitoring stations through geospatial analysis and territorial data.", "Carried out geographic data surveys, thematic cartography and geospatial databases for geo-environmental analyses and technical reports of the state of Colima."],
-      pt: ["Desenvolvi e validei uma metodologia para a localização ideal de estações de monitoramento da qualidade do ar, por meio de análise geoespacial e dados territoriais.", "Realizei levantamentos de dados geográficos, cartografia temática e bancos de dados geoespaciais para análises geoambientais e relatórios técnicos do estado de Colima."]
+      es: ["Desarrollé y validé una metodología para la ubicación óptima de estaciones de monitoreo de calidad del aire, mediante análisis geoespacial y datos territoriales.", "Realicé levantamiento de datos geográficos en campo, cartografía temática y bases de datos geoespaciales para análisis geoambientales e informes técnicos del estado de Colima."],
+      en: ["Developed and validated a methodology for the optimal placement of air-quality monitoring stations through geospatial analysis and territorial data.", "Carried out field geographic data surveys, thematic cartography and geospatial databases for geo-environmental analyses and technical reports of the state of Colima."],
+      pt: ["Desenvolvi e validei uma metodologia para a localização ideal de estações de monitoramento da qualidade do ar, por meio de análise geoespacial e dados territoriais.", "Realizei levantamento de dados geográficos em campo, cartografia temática e bancos de dados geoespaciais para análises geoambientais e relatórios técnicos do estado de Colima."]
     },
     tools: { es: ["ArcGIS Pro", "Cartografía temática", "Geodatabases", "Análisis espacial"], en: ["ArcGIS Pro", "Thematic cartography", "Geodatabases", "Spatial analysis"], pt: ["ArcGIS Pro", "Cartografia temática", "Geodatabases", "Análise espacial"] } },
 
@@ -66,9 +66,9 @@ export const EXPERIENCIAS = [
     empresa: { es: "Meridiano Topografía", en: "Meridiano Topography", pt: "Meridiano Topografia" },
     sigla: "",
     logros: {
-      es: ["Ejecuté levantamientos planimétricos y altimétricos.", "Operé equipos topográficos para captura y análisis de información georreferenciada."],
-      en: ["Carried out planimetric and altimetric surveys.", "Operated surveying equipment for capture and analysis of georeferenced information."],
-      pt: ["Executei levantamentos planimétricos e altimétricos.", "Operei equipamentos topográficos para captura e análise de informação georreferenciada."]
+      es: ["Ejecuté levantamientos planimétricos y altimétricos.", "Operé equipos topográficos y GPS para captura y análisis de información georreferenciada.", "Apoyé en deslindes y en la generación de mallas de puntos y ortofotografías."],
+      en: ["Carried out planimetric and altimetric surveys.", "Operated surveying equipment and GPS for capture and analysis of georeferenced information.", "Supported boundary surveys and the generation of point grids and orthophotos."],
+      pt: ["Executei levantamentos planimétricos e altimétricos.", "Operei equipamentos topográficos e GPS para captura e análise de informação georreferenciada.", "Apoiei em demarcações e na geração de malhas de pontos e ortofotografias."]
     },
-    tools: { es: ["Estación total", "Nivel fijo", "Levantamientos planimétricos"], en: ["Total station", "Fixed level", "Planimetric surveys"], pt: ["Estação total", "Nível fixo", "Levantamentos planimétricos"] } }
+    tools: { es: ["Estación total", "Nivel fijo", "GPS", "Deslindes", "Ortofotografías"], en: ["Total station", "Fixed level", "GPS", "Boundary surveys", "Orthophotos"], pt: ["Estação total", "Nível fixo", "GPS", "Demarcações", "Ortofotografias"] } }
 ];

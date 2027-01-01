@@ -5,8 +5,8 @@
 ============================================================ */
 import * as THREE from "three";
 import { $, norm, esc, accordion, RM } from "./core.js";
-import { t, loc, fmtYM, getLang } from "./i18n.js?v=asset-obscure-20260924a";
-import { EXPERIENCIAS } from "./data.js?v=geo-20260921g";
+import { t, loc, fmtYM, getLang } from "./i18n.js?v=linkedin-20261231b";
+import { EXPERIENCIAS } from "./data.js?v=linkedin-20261231b";
 import { state, setFiltro, onFiltro } from "./state.js?v=geo-20260921g";
 import { cargarEstados, construir, desdeGeoJSON, layout } from "./geo3d.js?v=geo-20260921h";
 
@@ -35,7 +35,9 @@ const cols = () => {
 const byName = n => meshes.find(m => norm(m.userData.name) === norm(n));
 const mesesDeExperiencia = ({ inicio, fin }) => {
   const [ai, mi] = inicio.split("-").map(Number);
-  const [af, mf] = fin.split("-").map(Number);
+  const hoy = new Date();
+  const finYM = fin === "actualidad" ? `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}` : fin;
+  const [af, mf] = finYM.split("-").map(Number);
   return (af - ai) * 12 + mf - mi + 1;
 };
 const trabajosLateralesAbiertos = () => $("#xpmapgrid")?.classList.contains("show-work");
@@ -500,7 +502,7 @@ function abrirTrabajosExperiencia({ nombre, jobs, kicker, sub, foot }){
     <div class="job-card">
       <div class="job-h"><div><h4>${esc(loc(e.puesto))}</h4><p>${esc(loc(e.empresa))}${e.sigla ? ` (${esc(e.sigla)})` : ""}</p></div><span class="xchev">▾</span></div>
       <div class="job-b"><div class="job-b-in">
-        <p class="xloc">⌖ ${esc(e.ciudad)}, ${esc(e.estado)} · ${fmtYM(e.inicio)} — ${fmtYM(e.fin)} · ${esc(loc(e.dur))}</p>
+        <p class="xloc">⌖ ${esc(e.ciudad)}, ${esc(e.estado)} · ${fmtYM(e.inicio)} — ${e.fin === "actualidad" ? esc(loc(e.dur)) : fmtYM(e.fin)} · ${esc(loc(e.dur))}</p>
         <ul>${loc(e.logros).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
         <div class="chips">${loc(e.tools).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
       </div></div>
